@@ -176,6 +176,25 @@ module emu
 	input         OSD_STATUS
 );
 
+// FES: declared here, before their first use. Quartus Pro keeps the one-bit
+// implicit net of a name used first and drops a later declaration's connection.
+wire [31:0] status;
+wire        ioctl_download;
+wire [15:0] joy1a;
+wire [15:0] joy2a;
+reg         mod_jmpst= 0;
+reg         mod_club = 0;
+reg         mod_ponp = 0;
+wire        video_rotated;
+wire [11:0] hs_address;
+wire  [7:0] hs_data_in;
+wire  [7:0] hs_data_out;
+wire        hs_write_enable;
+wire        hs_access_read;
+wire        hs_access_write;
+wire        hs_pause;
+wire        hs_configured;
+
 assign {SD_SCK, SD_MOSI, SD_CS} = 'Z;
 assign {UART_RTS, UART_TXD, UART_DTR} = 0;
 assign {SDRAM_DQ, SDRAM_A, SDRAM_BA, SDRAM_CLK, SDRAM_CKE, SDRAM_DQML, SDRAM_DQMH, SDRAM_nWE, SDRAM_nCAS, SDRAM_nRAS, SDRAM_nCS} = 'Z;
@@ -266,12 +285,10 @@ end
 
 ///////////////////////////////////////////////////
 
-wire [31:0] status;
 wire  [1:0] buttons;
 wire        forced_scandoubler;
 wire        direct_video;
 
-wire        ioctl_download;
 wire        ioctl_upload;
 wire        ioctl_upload_req;
 wire  [7:0] ioctl_index;
@@ -282,8 +299,6 @@ wire  [7:0] ioctl_din;
 
 wire [15:0] joy1 = (mod_club | mod_jmpst) ? joy1a : (joy1a | joy2a);
 wire [15:0] joy2 = (mod_club | mod_jmpst) ? joy2a : (joy1a | joy2a);
-wire [15:0] joy1a;
-wire [15:0] joy2a;
 
 wire [21:0] gamma_bus;
 
@@ -315,8 +330,6 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 );
 
 reg mod_plus = 0;
-reg mod_jmpst= 0;
-reg mod_club = 0;
 reg mod_orig = 0;
 //reg mod_crush= 0;
 reg mod_bird = 0;
@@ -326,7 +339,6 @@ reg mod_mrtnt= 0;
 reg mod_woodp= 0;
 reg mod_eeek = 0;
 reg mod_alib = 0;
-reg mod_ponp = 0;
 reg mod_van  = 0;
 reg mod_pmm  = 0;
 reg mod_dshop= 0;
@@ -435,7 +447,6 @@ arcade_video #(288,8) arcade_video
 wire no_rotate = status[2] | direct_video | mod_ponp;
 wire rotate_ccw = mod_dshop | mod_van;
 wire flip = 0;
-wire video_rotated;
 screen_rotate screen_rotate (.*);
 
 wire [9:0] audio;
@@ -527,14 +538,6 @@ pacman pacman
 // HISCORE SYSTEM
 // --------------
 
-wire [11:0]hs_address;
-wire [7:0] hs_data_in;
-wire [7:0] hs_data_out;
-wire hs_write_enable;
-wire hs_access_read;
-wire hs_access_write;
-wire hs_pause;
-wire hs_configured;
 
 hiscore #(
 	.HS_ADDRESSWIDTH(12),
