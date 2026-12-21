@@ -1,0 +1,26 @@
+# FES port metadata (ADR 0011). Read by the FES farm at the commit pinned in
+# fes-system/fes config/cores.toml. Rerun the licence scan after changing it.
+version = 1
+core_id = "mister.pacman"
+project = "Arcade-Pacman"
+system = "arcade"          # FES system id, shared with native cores of the same machine
+family_id = "arcade"
+label = "Pac-Man (arcade)"
+description = "Namco Pac-Man hardware and the games that ran on it, among them Ms. Pac-Man, Crush Roller, Ponpoko and Van-Van Car (MiSTer port). Needs MRA files and MAME ROM sets."
+core_class = "arcade"      # computer | console | handheld | arcade | utility
+standing = "experimental"
+upstream_repo = "https://github.com/MiSTer-devel/Arcade-Pacman_MiSTer"
+mirror_branch = "master"
+credits = ["MikeJ (the FPGA Arcade Pacman hardware model)", "Daniel Wallner (T80 CPU)", "Arnim Laeuger (SN76489)", "Sorgelig, Jim Gregory (high scores) and the MiSTer-devel contributors"]               # upstream authors, one short line each
+interfaces = [{ id = "fes.mister-shell", major = 1, minor = 9 }]  # screen rotation (1.9)
+
+[media_profile]
+extensions = [".mra"]
+requires_media = true
+supports_saves = false
+
+[presentation]
+family_label = "Arcade"
+
+[licence]
+# default = "GPL-3.0-or-later"  # only if upstream has a root licence file

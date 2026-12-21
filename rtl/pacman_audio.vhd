@@ -47,7 +47,6 @@ library ieee;
   use ieee.std_logic_unsigned.all;
   use ieee.numeric_std.all;
 
-library UNISIM;
 
 entity PACMAN_AUDIO is
   port (
@@ -103,7 +102,8 @@ begin
     end if;
   end process;
 
-	vol_ram : work.dpram generic map (4,4)
+	-- FES: "entity" added to each instance below: VHDL needs it to name an entity.
+	vol_ram : entity work.dpram generic map (4,4)
 	port map
 	(
 		clock_a   => CLK,
@@ -117,7 +117,7 @@ begin
 		q_b       => vol_ram_dout
 	);
   
-	frq_ram : work.dpram generic map (4,4)
+	frq_ram : entity work.dpram generic map (4,4)
 	port map
 	(
 		clock_a   => CLK,
@@ -201,7 +201,7 @@ begin
   -- Without this the WSG took Jr SPRITE gfx (dn C000-DFFF) as "waveforms" => tinny / dead voices.
   jr_wave_cs <= '1' when mod_jr = '1' and dn_addr(15 downto 8) = x"E3" else '0';
 
-  audio_rom_1m : work.dpram generic map (8,8)
+  audio_rom_1m : entity work.dpram generic map (8,8)
   port map
 	(
 		clock_a   => CLK,
