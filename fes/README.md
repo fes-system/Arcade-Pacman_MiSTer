@@ -10,6 +10,8 @@ an upstream file is marked `FES:` with its reason.
 - `rtl/dpram.vhd` is a new inferred RAM under GPL-3.0-or-later. Upstream's file
   carries no licence, and it wraps an Altera RAM mode that the Agilex 5 does
   not have. Both ports use one clock, as every instance here does.
+- `Arcade-Pacman.sv` takes emu's ports from `sys/emu_ports.vh`, as newer upstream
+  cores do. Upstream lists an older set by hand.
 - `Arcade-Pacman.sv`, `rtl/hiscore.v` and `rtl/ym2149.sv` declare a few signals
   before their first use, because Quartus Pro refuses or mistypes them otherwise.
 - `rtl/pacman*.vhd` instantiate with `entity work.x` and no longer name the
