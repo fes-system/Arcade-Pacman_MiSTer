@@ -197,8 +197,10 @@ reg mod_jr   = 0;   // Jr. Pac-Man (mod==18). Decode wired; functional path (ROM
 
 wire mod_gm = mod_gork | mod_mrtnt;
 
+// FES: declared here, not in the block below, where Quartus Pro warns (16754)
+// about its initial value and every game ran as mod 0.
+reg [7:0] mod = 0;
 always @(posedge clk_sys) begin
-	reg [7:0] mod = 0;
 	if (ioctl_wr & (ioctl_index==1)) mod <= ioctl_dout;
 
 	mod_orig <= (mod == 0);
