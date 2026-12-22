@@ -1,0 +1,185 @@
+{
+  "expression": "BSD-3-Clause AND GPL-2.0-or-later AND GPL-3.0-or-later",
+  "files": [
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (C) 2017 Sorgelig"
+      ],
+      "license": "GPL-2.0-or-later",
+      "path": "Arcade-Pacman.sv"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2001-2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2001-2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80_ALU.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2001-2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80_MCode.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2001-2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80_Pack.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80_Reg.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2001-2002 Daniel Wallner (jesus@opencores.org)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/cpu/T80sed.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [],
+      "license": "GPL-3.0-or-later",
+      "path": "rtl/dpram.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2021 Alan Steremberg",
+        "Copyright (c) 2021 Jim Gregory"
+      ],
+      "license": "GPL-3.0-or-later",
+      "path": "rtl/hiscore.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) MikeJ - January 2006"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/pacman.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) MikeJ - January 2006"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/pacman_audio.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) d18c7db (gmail) - May 2013"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/pacman_rom_descrambler.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) MikeJ - January 2006"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/pacman_video.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) MikeJ & CarlW - January 2006"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/pacman_vram_addr.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2021 Jim Gregory"
+      ],
+      "license": "GPL-3.0-or-later",
+      "path": "rtl/pause.v"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, 2006, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_attenuator.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_clock_div.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, 2006, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_latch_ctrl.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, 2006, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_noise.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, 2006, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_tone.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) 2005, 2006, Arnim Laeuger (arnim.laeuger@gmx.net)"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/sn76489/sn76489_top.vhd"
+    },
+    {
+      "basis": "header",
+      "copyright": [
+        "Copyright (c) MikeJ - Jan 2005",
+        "Copyright (c) 2016-2019 Sorgelig"
+      ],
+      "license": "BSD-3-Clause",
+      "path": "rtl/ym2149.sv"
+    }
+  ],
+  "format": 1,
+  "problems": [],
+  "project": "Arcade-Pacman",
+  "root_licence_files": []
+}

@@ -1,75 +1,59 @@
-LIBRARY ieee;
-USE ieee.std_logic_1164.all;
-
-LIBRARY altera_mf;
-USE altera_mf.altera_mf_components.all;
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- FES: written for fes-system in place of upstream's dpram.vhd, which carries
+-- no licence. Two-port RAM with upstream's entity: each port has its enable,
+-- reads are registered and a port that writes reads back the new data.
+-- Agilex 5 has no two-port block RAM with two clocks, and every instance in
+-- this core drives both clocks from one net, so clock_a clocks both ports.
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
 
 entity dpram is
 	generic (
-		 addr_width_g : integer := 8;
-		 data_width_g : integer := 8
-	); 
-	PORT
-	(
-		address_a	: IN STD_LOGIC_VECTOR (addr_width_g-1 DOWNTO 0);
-		address_b	: IN STD_LOGIC_VECTOR (addr_width_g-1 DOWNTO 0);
-		clock_a		: IN STD_LOGIC  := '1';
-		clock_b		: IN STD_LOGIC ;
-		data_a		: IN STD_LOGIC_VECTOR (data_width_g-1 DOWNTO 0);
-		data_b		: IN STD_LOGIC_VECTOR (data_width_g-1 DOWNTO 0) := (others => '0');
-		enable_a		: IN STD_LOGIC  := '1';
-		enable_b		: IN STD_LOGIC  := '1';
-		wren_a		: IN STD_LOGIC  := '0';
-		wren_b		: IN STD_LOGIC  := '0';
-		q_a			: OUT STD_LOGIC_VECTOR (data_width_g-1 DOWNTO 0);
-		q_b			: OUT STD_LOGIC_VECTOR (data_width_g-1 DOWNTO 0)
+		addr_width_g : integer := 8;
+		data_width_g : integer := 8
 	);
-END dpram;
-
-
-ARCHITECTURE SYN OF dpram IS
-BEGIN
-	altsyncram_component : altsyncram
-	GENERIC MAP (
-		address_reg_b => "CLOCK1",
-		clock_enable_input_a => "NORMAL",
-		clock_enable_input_b => "NORMAL",
-		clock_enable_output_a => "BYPASS",
-		clock_enable_output_b => "BYPASS",
-		indata_reg_b => "CLOCK1",
-		intended_device_family => "Cyclone V",
-		lpm_type => "altsyncram",
-		numwords_a => 2**addr_width_g,
-		numwords_b => 2**addr_width_g,
-		operation_mode => "BIDIR_DUAL_PORT",
-		outdata_aclr_a => "NONE",
-		outdata_aclr_b => "NONE",
-		outdata_reg_a => "UNREGISTERED",
-		outdata_reg_b => "UNREGISTERED",
-		power_up_uninitialized => "FALSE",
-		read_during_write_mode_port_a => "NEW_DATA_NO_NBE_READ",
-		read_during_write_mode_port_b => "NEW_DATA_NO_NBE_READ",
-		widthad_a => addr_width_g,
-		widthad_b => addr_width_g,
-		width_a => data_width_g,
-		width_b => data_width_g,
-		width_byteena_a => 1,
-		width_byteena_b => 1,
-		wrcontrol_wraddress_reg_b => "CLOCK1"
-	)
-	PORT MAP (
-		address_a => address_a,
-		address_b => address_b,
-		clock0 => clock_a,
-		clock1 => clock_b,
-		clocken0 => enable_a,
-		clocken1 => enable_b,
-		data_a => data_a,
-		data_b => data_b,
-		wren_a => wren_a,
-		wren_b => wren_b,
-		q_a => q_a,
-		q_b => q_b
+	port (
+		address_a : in  std_logic_vector(addr_width_g-1 downto 0);
+		address_b : in  std_logic_vector(addr_width_g-1 downto 0);
+		clock_a   : in  std_logic := '1';
+		clock_b   : in  std_logic;
+		data_a    : in  std_logic_vector(data_width_g-1 downto 0);
+		data_b    : in  std_logic_vector(data_width_g-1 downto 0) := (others => '0');
+		enable_a  : in  std_logic := '1';
+		enable_b  : in  std_logic := '1';
+		wren_a    : in  std_logic := '0';
+		wren_b    : in  std_logic := '0';
+		q_a       : out std_logic_vector(data_width_g-1 downto 0);
+		q_b       : out std_logic_vector(data_width_g-1 downto 0)
 	);
+end entity;
 
-END SYN;
+architecture rtl of dpram is
+	type memory_t is array (0 to 2**addr_width_g-1) of std_logic_vector(data_width_g-1 downto 0);
+	shared variable memory : memory_t := (others => (others => '0'));
+begin
+	port_a : process (clock_a)
+	begin
+		if rising_edge(clock_a) then
+			if enable_a = '1' then
+				if wren_a = '1' then
+					memory(to_integer(unsigned(address_a))) := data_a;
+				end if;
+				q_a <= memory(to_integer(unsigned(address_a)));
+			end if;
+		end if;
+	end process;
+
+	port_b : process (clock_a)
+	begin
+		if rising_edge(clock_a) then
+			if enable_b = '1' then
+				if wren_b = '1' then
+					memory(to_integer(unsigned(address_b))) := data_b;
+				end if;
+				q_b <= memory(to_integer(unsigned(address_b)));
+			end if;
+		end if;
+	end process;
+end architecture;
