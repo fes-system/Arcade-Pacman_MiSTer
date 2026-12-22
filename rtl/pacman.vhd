@@ -787,6 +787,8 @@ port map
 eeek_decrypt : process
 begin
 	wait until rising_edge(clk);
+	-- FES: sampled in reset too (the CPU's read is idle then), so the reset is not also its enable.
+	old_rd_l <= cpu_rd_l;
 	if watchdog_reset_l = '0' then
 		if mod_eeek = '1' then
 			dcnt <= "01";
@@ -794,7 +796,6 @@ begin
 			dcnt <= "10";
 		end if;
 	else
-		old_rd_l <= cpu_rd_l;
 		if old_rd_l = '1' and cpu_rd_l = '0' and cpu_iorq_l = '0' and cpu_m1_l = '1' then
 			if cpu_addr(0) = '1' then
 				dcnt <= dcnt - "1";
