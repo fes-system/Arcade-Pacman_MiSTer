@@ -281,7 +281,8 @@ begin
 	rom0_cs <= '1' when dn_addr(15 downto 14) = "00" else '0';
 	rom1_cs <= '1' when dn_addr(15 downto 14) = "01" else '0';
 
-	u_program_rom0 : work.dpram generic map (14,8)
+	-- FES: "entity" added to each instance below: VHDL needs it to name an entity.
+	u_program_rom0 : entity work.dpram generic map (14,8)
 	port map
 	(
 		clock_a   => clk,
@@ -294,7 +295,7 @@ begin
 		q_b       => rom_lo
    );
 
-	u_program_rom1 : work.dpram generic map (14,8)
+	u_program_rom1 : entity work.dpram generic map (14,8)
 	port map
 	(
 		clock_a   => clk,

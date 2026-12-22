@@ -47,7 +47,6 @@ library ieee;
 	use ieee.std_logic_unsigned.all;
 	use ieee.numeric_std.all;
 
-library UNISIM;
 
 entity PACMAN_VIDEO is
 port (
@@ -173,7 +172,8 @@ begin
 	-- we can simplify this
 	dr <= xy when I_HBLANK = '1' else "11111111"; -- pull ups on board
 
-	sprite_xy_ram : work.dpram generic map (4,8)
+	-- FES: "entity" added to each instance below: VHDL needs it to name an entity.
+	sprite_xy_ram : entity work.dpram generic map (4,8)
 	port map
 	(
 		clock_a   => CLK,
@@ -297,7 +297,7 @@ begin
 	char_rom_5ef_dout <= char_rom_5ef_buf(7) & char_rom_5ef_buf(4) & char_rom_5ef_buf(5) & char_rom_5ef_buf(6) & char_rom_5ef_buf(3 downto 0) when MRTNT = '1' else char_rom_5ef_buf;
 
 	-- char roms
-	char_rom_5ef : work.dpram generic map (14,8)
+	char_rom_5ef : entity work.dpram generic map (14,8)
 	port map
 	(
 		clock_a   => clk,
@@ -368,7 +368,7 @@ begin
 	jr_clut_cs <= '1' when mod_jr='1' and dn_addr(15 downto 8) = x"E2" else '0';
 	clut_a7    <= jr_colortabbank when mod_jr='1' else '0';
 
-	col_rom_4a : work.dpram generic map (8,8)
+	col_rom_4a : entity work.dpram generic map (8,8)
 	port map
 	(
 		clock_a   => CLK,
@@ -398,7 +398,7 @@ begin
 		end if;
 	end process;
 
-	u_sprite_ram : work.dpram generic map (8,6)
+	u_sprite_ram : entity work.dpram generic map (8,6)
 	port map
 	(
 		clock_a   => CLK,
@@ -468,7 +468,7 @@ begin
 	rom7_cs <= '1' when dn_addr(9 downto 4) = "110000" else '0';
 
 	-- Pac-Man base palette (widened to 32 so Jr's 5-bit final_col fits; Pac-Man loads 16, never addresses >15).
-	col_rom_7f : work.dpram generic map (5,8)
+	col_rom_7f : entity work.dpram generic map (5,8)
 	port map
 	(
 		clock_a   => CLK,
@@ -485,12 +485,12 @@ begin
 	jr_pal_lo_cs <= '1' when mod_jr='1' and dn_addr(15 downto 8) = x"E0" else '0';
 	jr_pal_hi_cs <= '1' when mod_jr='1' and dn_addr(15 downto 8) = x"E1" else '0';
 
-	jr_pal_lo : work.dpram generic map (8,8)
+	jr_pal_lo : entity work.dpram generic map (8,8)
 	port map (
 		clock_a => CLK, wren_a => dn_wr and jr_pal_lo_cs, address_a => dn_addr(7 downto 0), data_a => dn_data,
 		clock_b => CLK, address_b => "000" & final_col, q_b => jr_pal_lo_q );
 
-	jr_pal_hi : work.dpram generic map (8,8)
+	jr_pal_hi : entity work.dpram generic map (8,8)
 	port map (
 		clock_a => CLK, wren_a => dn_wr and jr_pal_hi_cs, address_a => dn_addr(7 downto 0), data_a => dn_data,
 		clock_b => CLK, address_b => "000" & final_col, q_b => jr_pal_hi_q );

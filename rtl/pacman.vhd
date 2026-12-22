@@ -50,7 +50,6 @@ library ieee;
   use ieee.std_logic_unsigned.all;
   use ieee.numeric_std.all;
 
-library UNISIM;
 
 entity PACMAN is
 port
@@ -412,7 +411,7 @@ begin
 	end if;
 end process;
 
-u_cpu : work.T80sed
+u_cpu : entity work.T80sed
 port map (
 	RESET_n => watchdog_reset_l and (not reset),
 	CLK_n   => clk,
@@ -471,7 +470,7 @@ end process;
 --
 -- vram addr custom ic
 --
-u_vram_addr : work.PACMAN_VRAM_ADDR
+u_vram_addr : entity work.PACMAN_VRAM_ADDR
 port map (
 	AB      => vram_addr_ab,
 	H256_L  => hcnt(8),
@@ -704,7 +703,8 @@ begin
 end process;
 jr_dn_data <= dn_data xor jr_xor_comb;   -- decrypted program byte (mask 0x00 outside the encrypted zones)
 
-u_jr_prog_rom : work.dpram generic map (16,8)
+-- FES: "entity" added to each instance below: VHDL needs it to name an entity.
+u_jr_prog_rom : entity work.dpram generic map (16,8)
 port map
 (
 	clock_a   => clk,
@@ -749,7 +749,7 @@ jr_bgpriority   <= jr_latch2(3);
 jr_charbank     <= jr_latch2(4);
 jr_spritebank   <= jr_latch2(5);
 
-u_rams : work.dpram generic map (12,8)
+u_rams : entity work.dpram generic map (12,8)
 port map
 (
 	clock_a   => clk,
@@ -771,7 +771,7 @@ port map
 ram2_we <= '1' when cpu_wr_l = '0' and cpu_mreq_l = '0' and cpu_rfsh_l = '1' else '0';
 ram2_cs <= '1' when cpu_addr(15 downto 12) = X"9" and mod_alib = '1' else '0';
 
-u_ram2 : work.dpram generic map (10,8)
+u_ram2 : entity work.dpram generic map (10,8)
 port map
 (
 	clock_a   => clk,
@@ -805,7 +805,7 @@ begin
 	end if;
 end process;
 
-u_program_rom: work.rom_descrambler
+u_program_rom: entity work.rom_descrambler
 port map(
 	CLK      => clk,
 	MRTNT    => mod_mrtnt,
@@ -826,7 +826,7 @@ port map(
 --
 -- video subsystem
 --
-u_video : work.PACMAN_VIDEO
+u_video : entity work.PACMAN_VIDEO
 port map (
 	I_HCNT    => hcnt,
 	I_VCNT    => vcnt,
@@ -871,7 +871,7 @@ O_VBLANK  <= vblank;
 --
 -- audio subsystem
 --
-u_audio : work.PACMAN_AUDIO
+u_audio : entity work.PACMAN_AUDIO
 port map (
 	I_HCNT        => hcnt,
 	--
@@ -937,7 +937,7 @@ port map (
 	aout_o     => wav1s
 );
 
-sn2 : work.sn76489_top
+sn2 : entity work.sn76489_top
 generic map (
 	clock_div_16_g => 1
 )
