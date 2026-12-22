@@ -1,0 +1,3 @@
+# mister.pacman reviewed signoff findings inside emu (fes-system/fes docs/mister-ports.md).
+# None: every finding in its first Quartus build belongs to the shell's own table.
+version = 1
