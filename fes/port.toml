@@ -12,12 +12,12 @@ standing = "experimental"
 upstream_repo = "https://github.com/MiSTer-devel/Arcade-Pacman_MiSTer"
 mirror_branch = "master"
 credits = ["MikeJ (the FPGA Arcade Pacman hardware model)", "Daniel Wallner (T80 CPU)", "Arnim Laeuger (SN76489)", "Sorgelig, Jim Gregory (high scores) and the MiSTer-devel contributors"]               # upstream authors, one short line each
-interfaces = [{ id = "fes.mister-shell", major = 1, minor = 9 }]  # screen rotation (1.9)
+interfaces = [{ id = "fes.mister-shell", major = 1, minor = 12 }]  # screen rotation (1.9), OSD_STATUS for the high scores (1.12)
 
 [media_profile]
 extensions = [".mra"]
 requires_media = true
-supports_saves = false
+supports_saves = true
 
 [presentation]
 family_label = "Arcade"
