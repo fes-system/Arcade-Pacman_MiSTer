@@ -8,8 +8,12 @@ the differences below. How a port is built and pinned:
 
 ## Branches
 
-- PRs go into `fes`. `master` is a pure mirror of upstream: never commit to it
-  or open a PR into it.
+- PRs go into `fes`. `master` is upstream's history without the game ROMs,
+  made by `fes/mirror.sh`: never commit to it or open a PR into it. This is not
+  a GitHub fork, and it has no weekly upstream sync. To take a new upstream
+  version, run the script on a fresh bare clone of upstream, push its `master`
+  here (a fast-forward), and merge `master` into `fes` through a PR.
+- Never bring in a commit from upstream itself: its history holds the game ROMs.
 - Never force-push or rebase `fes`: published pins name its commits.
 
 ## Handing a PR to Lander
