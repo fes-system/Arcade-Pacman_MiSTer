@@ -1,9 +1,17 @@
 # FES port
 
-This fork builds Pac-Man (arcade) for the FES DE25 against the FES MiSTer shell
-(fes-system/fes ADR 0011). Upstream: https://github.com/MiSTer-devel/Arcade-Pacman_MiSTer. The `master` branch mirrors
-upstream; port work is on `fes`. Port files live under `fes/`; every edit to
+This repository builds Pac-Man (arcade) for the FES DE25 against the FES MiSTer shell
+(fes-system/fes ADR 0011). Upstream: https://github.com/MiSTer-devel/Arcade-Pacman_MiSTer. Port work is on `fes`. Port files live under `fes/`; every edit to
 an upstream file is marked `FES:` with its reason.
+
+## Not a plain fork
+
+Upstream's history holds Pac-Man's game ROMs as source files, and builds made with
+them. `master` here is upstream's history without those files, without upstream's
+built cores (`releases/*.rbf`) and without `7za.exe`, rewritten by `fes/mirror.sh`:
+the same commits, authors and dates under new ids, each ending with the id of
+the upstream commit it came from. Commits on `fes` from before the rewrite end
+with their old id.
 
 ## Changes from upstream
 
