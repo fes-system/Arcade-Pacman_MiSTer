@@ -29,5 +29,7 @@ The FES shell supplies `arcade_video`, `arcade_sync_fix` and `screen_rotate`,
 and FES turns the picture itself, so upstream's `sys/` versions and its DDR3
 framebuffer are not built.
 
-High scores are not saved on FES yet. ROM sets are never part of this
+High scores are saved for a game whose MRA has an `<nvram>` tag, through the
+shell's `OSD_STATUS` (shell 1.12). A changed ROM set or MRA starts a new table.
+ROM sets are never part of this
 repository; the player supplies them.
